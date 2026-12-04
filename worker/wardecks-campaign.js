@@ -128,6 +128,7 @@ export function campaignSection(img, head, factions) {
                 ${shot('map', 'The chapter map: The Garden Plains')}
                 ${shot('dungeon', 'A dungeon: Heart of the Maze')}
                 ${shot('node', 'A battle that chains two fights')}
+                ${shot('battle', 'The fight: Theodric against Aurel')}
             </div>`,
         warband: `
             <div class="wc-split">
