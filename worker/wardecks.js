@@ -13,6 +13,8 @@ import { WD_FACTIONS, WD_ROLES, WD_FIGHTERS } from './wardecks-data.js';
 import { WD_CSS } from './wardecks-styles.js';
 import { WD_EMBERS_CSS, WD_EMBERS_SCRIPT } from './wardecks-embers.js';
 import { rosterSection, ROSTER_CSS, ROSTER_SCRIPT, roleIconName, SPOTLIGHT_START } from './wardecks-roster.js';
+import { overviewView, VIEWS_CSS, VIEWS_SCRIPT } from './wardecks-views.js';
+import { campaignSection, CAMPAIGN_CSS, CAMPAIGN_SCRIPT } from './wardecks-campaign.js';
 
 const APP_STORE = '';
 // Public beta (TestFlight). Used for the main button while APP_STORE is empty.
@@ -128,7 +130,8 @@ const deviceRow = (dev, i) => {
     return `<div class="shots phones" data-dev="${dev}"${i ? ' hidden' : ''}>${[...shots, ...extra].join('')}</div>`;
 };
 
-const SECTIONS = [['trailer', 'Trailer'], ['modes', 'Modes'], ['rules', 'Rules'], ['power-duels', 'Power Duels'], ['roles', 'Roles'], ['fighters', 'Fighters'], ['factions', 'Kingdoms'], ['battlefields', 'Battlefields'], ['campaign', 'Campaign'], ['screens', 'Screenshots']];
+// Every tab is a view of its own (wardecks-views.js); Overview is the compact home.
+const SECTIONS = [['overview', 'Overview'], ['trailer', 'Trailer'], ['modes', 'Modes'], ['rules', 'Rules'], ['power-duels', 'Power Duels'], ['roles', 'Roles'], ['fighters', 'Fighters'], ['factions', 'Kingdoms'], ['battlefields', 'Battlefields'], ['campaign', 'Campaign'], ['screens', 'Screenshots']];
 
 // ---------- pieces ----------
 
@@ -161,35 +164,11 @@ const factionCard = (f) => `
 
 const body = `
 <main class="product wd">
-<section class="p-hero">
-    <div class="bg"></div>
-    <div class="wrap">
-        <div>
-            <img class="game-logo" src="${img('logo')}" alt="WarDecks: Leagues">
-            <h1 style="font-size:clamp(32px,5vw,54px);margin-top:10px">A deck of cards. <span class="hot">An army at war.</span></h1>
-            <p class="lead">The classic card game of War, reborn as a medieval battle. Pick one of 48 fighters from six kingdoms, set your rules and your battlefield, and turn the war with Offensive and Defensive powers that charge as every round is won and lost.</p>
-            <div class="badges">
-                <span class="hot">${APP_STORE ? 'Out now' : 'Public beta'}</span><span>iPhone &amp; iPad</span><span>Online</span><span>Pass &amp; Play</span><span>vs CPU</span><span>Power Duels</span>
-            </div>
-            <div class="cta-row" style="margin-top:24px">
-                ${primaryButton}
-                <a class="btn btn-ghost" href="#power-duels">How Power Duels works</a>
-            </div>
-            <p class="note">${APP_STORE ? 'Available on the App Store.' : 'The public beta is open on TestFlight for iPhone and iPad. Install TestFlight from the App Store, then tap Join.'}</p>
-        </div>
-        <div class="devices" aria-hidden="true">
-            ${phone('character-select', '', 'back')}
-            ${phone('power-splash', '', 'front')}
-        </div>
-    </div>
-    <div class="wrap" style="display:block">
-        <div class="p-stats">${STATS.map(([n, t]) => `<div><b>${n}</b><span>${t}</span></div>`).join('')}</div>
-    </div>
-</section>
+<nav class="wd-nav" aria-label="Sections"><div class="wrap">${SECTIONS.map(([id, label]) => `<a href="#${id}">${label}</a>`).join('')}</div></nav>
 
-<nav class="wd-nav" aria-label="On this page"><div class="wrap">${SECTIONS.map(([id, label]) => `<a href="#${id}">${label}</a>`).join('')}</div></nav>
+${overviewView(img, { stats: STATS, primaryButton, appStore: APP_STORE })}
 
-<section id="trailer">
+<section class="wd-view" id="trailer" hidden>
     <div class="wrap wd-trailer">
         <div class="vid reveal"><video controls playsinline preload="none" poster="${img('trailer-poster')}" aria-label="WarDecks: Leagues trailer"><source src="/media/apps/wardecks/trailer.mp4" type="video/mp4"></video></div>
         <div>
@@ -199,7 +178,7 @@ const body = `
     </div>
 </section>
 
-<section id="modes">
+<section class="wd-view" id="modes" hidden>
     <div class="wrap">
         ${head('Game modes', 'Five ways to go to war.', 'Local and online play are live in the beta; Campaign and the Competitive League are on their way.')}
         <div class="modes">${MODES.map(([t, d, on]) => `<div class="mode reveal"><b>${esc(t)}</b><p>${esc(d)}</p><span class="st ${on ? 'on' : 'soon'}">${on ? 'Playable in beta' : 'Coming soon'}</span></div>`).join('')}</div>
@@ -207,10 +186,16 @@ const body = `
             ${head('From the menu', 'Six steps to the first card.')}
             <div class="wd-path">${PATH.map(([s, t, d]) => `<div class="wd-step reveal">${phone(s, t)}<b>${esc(t)}</b><p>${esc(d)}</p></div>`).join('')}</div>
         </div>
+        <div class="card reveal" style="padding:28px;margin-top:22px">
+            <span class="eyebrow">Competitive League</span>
+            <h3 style="font-size:24px;margin:8px 0 6px">Climb fifteen ranks.</h3>
+            <p style="margin:0 0 18px;color:var(--muted)">From Beginner to Mythic, with promotion series between ranks. Coming with the League mode.</p>
+            <div class="ranks">${RANKS.map((r, i) => `<span style="--t:${Math.round((i / (RANKS.length - 1)) * 45)}">${esc(r)}</span>${i < RANKS.length - 1 ? chevron : ''}`).join('')}</div>
+        </div>
     </div>
 </section>
 
-<section id="rules" style="padding-top:20px">
+<section class="wd-view" id="rules" hidden>
     <div class="wrap">
         ${head('Battle rules', 'Two ways to fight. Your settings.')}
         <div class="wd-rules">
@@ -242,7 +227,7 @@ const body = `
     </div>
 </section>
 
-<section id="power-duels" style="padding-top:20px">
+<section class="wd-view" id="power-duels" hidden>
     <div class="wrap">
         ${head('Power Duels', 'Every round charges something.', 'Win a clash and your Offensive bar grows. Lose one and your Defensive bar does. Fill a bar, tap it before you flip, and the war bends your way.')}
         <div class="split-feature reveal">
@@ -291,23 +276,23 @@ const body = `
     </div>
 </section>
 
-<section id="roles" style="padding-top:20px">
+<section class="wd-view" id="roles" hidden>
     <div class="wrap">
         ${head('Roles', 'Eight classes. Eight ways to win.', 'A role sets how a fighter plays. Its faction decides the exact powers, so the same role never plays the same way twice.')}
         <div class="wd-roles">${WD_ROLES.map(roleCard).join('')}</div>
     </div>
 </section>
 
-${rosterSection(img, head)}
+${rosterSection(img, head).replace('<section id="fighters" style="padding-top:20px">', '<section class="wd-view" id="fighters" hidden>')}
 
-<section id="factions" style="padding-top:20px">
+<section class="wd-view" id="factions" hidden>
     <div class="wrap">
         ${head('Kingdoms', 'Six banners.', 'Choose a kingdom first, then the fighter who carries its colors into battle.')}
         <div class="wd-factions">${WD_FACTIONS.map(factionCard).join('')}</div>
     </div>
 </section>
 
-<section id="battlefields" style="padding-top:20px">
+<section class="wd-view" id="battlefields" hidden>
     <div class="wrap">
         ${head('Battlefields', 'Twelve places to fight.', 'Each battlefield brings its own backdrop and its own theme music.')}
         <div class="fields">${FIELDS.map(([k, n]) => `<div class="field" data-zoom="${img(`battlefields/${k}`)}" data-caption="${esc(n)}"><img src="${img(`battlefields/${k}`)}" alt="${esc(n)}" loading="lazy"><span>${esc(n)}</span></div>`).join('')}</div>
@@ -323,20 +308,11 @@ ${rosterSection(img, head)}
     </div>
 </section>
 
-<section id="campaign" style="padding-top:20px">
-    <div class="wrap">
-        ${head('Campaign', 'Choose your hero.', 'Six heroes, one from each kingdom, lead the single-player campaign with animated scenes and their own voices. Coming after the beta.')}
-        <div class="heroes">${HEROES.map(([k, n, f, r]) => `<div class="hero-card reveal" style="--fc:${FACTION[f].color}"><div class="art"><img src="${img(`heroes/${k}`)}" alt="${esc(n)}" loading="lazy"></div><b>${esc(n)}</b><small>${esc(FACTION[f].title)} · ${esc(r)}</small></div>`).join('')}</div>
-        <div class="card reveal" style="padding:28px;margin-top:22px">
-            <span class="eyebrow">Competitive League</span>
-            <h3 style="font-size:24px;margin:8px 0 6px">Climb fifteen ranks.</h3>
-            <p style="margin:0 0 18px;color:var(--muted)">From Beginner to Mythic, with promotion series between ranks. Coming with the League mode.</p>
-            <div class="ranks">${RANKS.map((r, i) => `<span style="--t:${Math.round((i / (RANKS.length - 1)) * 45)}">${esc(r)}</span>${i < RANKS.length - 1 ? chevron : ''}`).join('')}</div>
-        </div>
-    </div>
+<section class="wd-view" id="campaign" hidden>
+${campaignSection(img, head, FACTION)}
 </section>
 
-<section id="screens" style="padding-top:20px">
+<section class="wd-view" id="screens" hidden>
     <div class="wrap">
         <div class="section-head"><div><span class="eyebrow">Screenshots</span><h2>From the war table</h2></div></div>
         <div class="shots-bar" id="shots-bar">${DEVICES.map(([d, label], i) => `<button type="button" data-dev="${d}"${i ? '' : ' class="on"'}>${label}</button>`).join('')}</div>
@@ -433,16 +409,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (sheet.open && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { const b = sheet.querySelector(e.key === 'ArrowRight' ? '[data-go]:last-child' : '[data-go]'); if (b) open(b.dataset.go); }
     });
 
-    // Highlight the section in view.
-    const links = [...document.querySelectorAll('.wd-nav a')];
-    const io = new IntersectionObserver((es) => es.forEach((x) => {
-        if (!x.isIntersecting) return;
-        links.forEach((a) => {
-            const on = a.hash === '#' + x.target.id; a.classList.toggle('on', on);
-            if (on) { const bar = a.parentElement; bar.scrollTo({ left: a.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' }); }
-        });
-    }), { rootMargin: '-45% 0px -50% 0px' });
-    links.forEach((a) => { const s = document.querySelector(a.hash); if (s) io.observe(s); });
 });
 </script>`;
 
@@ -454,6 +420,6 @@ export const htmlWarDecks = sitePage({
     icon: app.icon,
     active: 'apps',
     back: { href: '/ios-apps', label: 'iOS Apps' },
-    head: `<style>${WD_CSS}${ROSTER_CSS}${WD_EMBERS_CSS}</style>${script}${ROSTER_SCRIPT}${WD_EMBERS_SCRIPT}`,
+    head: `<style>${WD_CSS}${ROSTER_CSS}${WD_EMBERS_CSS}${VIEWS_CSS}${CAMPAIGN_CSS}</style>${script}${ROSTER_SCRIPT}${WD_EMBERS_SCRIPT}${VIEWS_SCRIPT}${CAMPAIGN_SCRIPT}`,
     body,
 });
