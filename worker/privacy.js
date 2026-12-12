@@ -7,7 +7,7 @@ import { SITE, SITE_APPS } from './site-data.js';
 import { ICONS, sitePage } from './site-layout.js';
 
 const EFFECTIVE = 'August 24, 2026';
-const LAST_UPDATED = 'October 25, 2026';
+const LAST_UPDATED = 'December 12, 2026';
 
 const app = (slug) => SITE_APPS.find((a) => a.slug === slug);
 
@@ -35,11 +35,12 @@ const PERMISSIONS = [
 const SECTIONS = [
     ['data-collection', 'Data Collection', `
         <p>Our applications are designed with a privacy-first approach. We do not sell your personal data, we do not use it for advertising, and we do not track you across apps or websites.</p>
-        <p>HazMat Scanner, AURA Calendar and WarDecks: Leagues do not collect any personal data, and we do not receive any information about you or how you use them. There are no accounts to create in these apps.</p>
+        <p>HazMat Scanner and AURA Calendar do not collect any personal data, and we do not receive any information about you or how you use them. There are no accounts to create in these apps.</p>
+        <p>WarDecks: Leagues keeps your online game save (your heroes, gems, coins, items and matches) on our server, tied to your Game Center player, so it can be played online and restored on any device. What it keeps and how to delete it is described in <a href="#wardecks">section 5</a>.</p>
         <p>FedLog works the same way unless you choose to use its optional community features (the Swap Center and Teammates). Those features require a FedLog account, and the information you provide for them is described in <a href="#fedlog">section 4</a>.</p>
         <h3>Information We Do NOT Collect</h3>
         <ul>
-            <li>Names, email addresses, or contact information (unless you choose to write to us for support, or create a FedLog account)</li>
+            <li>Names, email addresses, or contact information (unless you choose to write to us for support, or create a FedLog account; WarDecks: Leagues keeps only your Game Center nickname)</li>
             <li>Location data (when an app uses your location, it is used on your device and is never sent to us)</li>
             <li>Your calendar events, reminders, tasks, notes, journal entries, or voice memos (in FedLog, your schedule, pay and leave stay on your device unless you choose to share parts of your schedule in Teammates)</li>
             <li>Browsing or search history</li>
@@ -93,26 +94,43 @@ const SECTIONS = [
         <h3>Keeping and deleting it</h3>
         <p>Your community data is kept while your account exists. You can edit your profile, remove your Swap Center post or turn off Teammates sharing in the app. To delete everything, use <strong>Delete Account</strong> in FedLog's settings: it permanently deletes your account, your profile, your Swap Center post, your Teammates entry and the swap requests you sent or received. You can also ask us to delete it at the email below.</p>
         <p>FedLog is an independent app by Danloud Labs LLC and is not affiliated with or endorsed by U.S. Customs and Border Protection, the Department of Homeland Security or any government agency. Using a government email address only verifies that you are an officer; we do not share your information with any agency.</p>`],
+    ['wardecks', 'WarDecks: Leagues Online Save', `
+        <p>WarDecks: Leagues is played online. When you enter Leagues, the app signs you in with <strong>Apple Game Center</strong> and our server creates a game account for you. There is no email or password: Game Center tells us only that you are a verified player. The account and your save are stored on our game servers, run by a cloud hosting provider on our behalf.</p>
+        <h3>What we keep</h3>
+        <ul>
+            <li><strong>Account:</strong> a random player ID created by our server, your Game Center player ID (the one Apple gives to Danloud Labs games, used to find your save when you sign in) and your Game Center nickname.</li>
+            <li><strong>Game save:</strong> your gems, coins, factions, heroes and their ranks, items, blessings, decks, player card and titles, daily rewards and summons.</li>
+            <li><strong>Matches:</strong> your ranked matches against the computer or other players: heroes used, result, date and rank points won or lost.</li>
+            <li><strong>Purchases:</strong> for each In-App Purchase, the transaction ID that Apple signs, the product, the date and whether it was a test purchase, so we can credit it once and only to you. We never receive your payment details, name, email or Apple Account.</li>
+        </ul>
+        <p>The country your connection comes from is checked when you open a summon, only to switch summons off where the law does not allow them. It is not stored. We do not keep your IP address, location, contacts or device identifiers, and nothing is used for advertising or tracking.</p>
+        <h3>Who can see it</h3>
+        <p>In online matches and rankings, other players see your Game Center nickname, your player card, the heroes you play and your results. A match you played against another player also appears in their match history.</p>
+        <h3>Keeping and deleting it</h3>
+        <p>Your save is kept while your account exists. To delete it, open <strong>Settings</strong> in WarDecks: Leagues and use <strong>Delete Account</strong> under Leagues Account: it permanently erases your account, your save, your match history and your purchase records from our server. Matches you played against other players stay in their history without your name. Purchases are not refunded; Apple keeps its own record of them under its policy. You can also ask us to delete your account at the email below. Deleting the app alone does not delete your online save.</p>`],
     ['third-parties', 'Apple Services and Third Parties', `
         <p>Our apps do not include any third-party analytics SDKs, advertising frameworks, crash reporting tools, or tracking technologies. We do not sell or share your data with third parties for advertising or any other purpose of their own.</p>
         <p>FedLog's optional community features use two service providers that process data only on our behalf: <strong>Google Firebase</strong> (account sign-in and the community database) and <strong>Twilio SendGrid</strong> (sending the verification code to your government email address). See <a href="#fedlog">section 4</a>.</p>
+        <p>WarDecks: Leagues stores your online save on our game servers, run by a cloud hosting provider that processes it only on our behalf. See <a href="#wardecks">section 5</a>.</p>
         <p>Some features use services provided by Apple, which handles that information under <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple's Privacy Policy</a>:</p>
         <ul>
             <li><strong>Weather (Apple WeatherKit):</strong> to show the weather, AURA Calendar sends your approximate location to Apple's weather service. Danloud Labs does not receive it.</li>
             <li><strong>iCloud:</strong> see <a href="#data-storage">Data Storage</a> below.</li>
+            <li><strong>Game Center:</strong> WarDecks: Leagues signs you in with Game Center. Apple confirms you are a verified player and shares your player ID for our games and your nickname.</li>
             <li><strong>In-App Purchases:</strong> purchases are processed by Apple through the App Store. We never see your payment details, name, or Apple Account.</li>
         </ul>`],
     ['data-storage', 'Data Storage', `
-        <p>Any data you create in our apps (such as events, tasks, notes, journal entries, schedules, preferences, or settings) is stored locally on your device. Apart from FedLog's optional community features, which use Google Firebase as described in <a href="#fedlog">section 4</a>, we do not operate servers that receive or store user data.</p>
+        <p>Any data you create in our apps (such as events, tasks, notes, journal entries, schedules, preferences, or settings) is stored locally on your device. Apart from FedLog's optional community features, which use Google Firebase as described in <a href="#fedlog">section 4</a>, and the WarDecks: Leagues online save, which is stored on our game servers as described in <a href="#wardecks">section 5</a>, we do not operate servers that receive or store user data.</p>
         <p>Where cloud-based features exist (such as iCloud sync in AURA Calendar), data is transmitted directly between your devices and your own iCloud account, under Apple's own privacy policy. Danloud Labs LLC does not have access to this data. Aura Cycle and Aura Sleep are the exception: AURA Calendar never puts them in iCloud (see <a href="#aura-health">section 3</a>).</p>
         <p>AURA Calendar downloads themes (artwork and music) from our content server. These downloads only request the theme files and do not include any personal information.</p>`],
     ['children', "Children's Privacy", `
-        <p>Our apps do not knowingly collect personal information from children under the age of 13, and they do not contain ads. FedLog's community features are intended only for adult federal employees with an official government email address; our other apps have no social features or any mechanism to collect personal data from any user.</p>`],
+        <p>Our apps do not knowingly collect personal information from children under the age of 13, and they do not contain ads. FedLog's community features are intended only for adult federal employees with an official government email address. WarDecks: Leagues keeps only the game save described in <a href="#wardecks">section 5</a> and shows other players nothing but your Game Center nickname, player card and results; Game Center's own settings, including Apple's parental controls, decide whether a child can play with others. Our other apps have no social features or any mechanism to collect personal data from any user.</p>`],
     ['security', 'Security', `
-        <p>Data on your device benefits from the security protections built into iOS, iPadOS and tvOS, including device encryption and app sandboxing, and data in iCloud is protected by Apple. The Aura Cycle and Aura Sleep details that Apple Health has no place for are also encrypted by AURA Calendar itself, with a key kept in this device's Keychain. FedLog community data is encrypted in transit and at rest by Google Firebase and protected by access rules that allow only signed-in FedLog users to read it and only you to change your own profile and Teammates entry. Apart from that optional data, our apps do not transmit personal data to us, so there is nothing else on our side that could be exposed.</p>`],
+        <p>Data on your device benefits from the security protections built into iOS, iPadOS and tvOS, including device encryption and app sandboxing, and data in iCloud is protected by Apple. The Aura Cycle and Aura Sleep details that Apple Health has no place for are also encrypted by AURA Calendar itself, with a key kept in this device's Keychain. FedLog community data is encrypted in transit and at rest by Google Firebase and protected by access rules that allow only signed-in FedLog users to read it and only you to change your own profile and Teammates entry. The WarDecks: Leagues save travels only over encrypted connections (HTTPS) and is stored on our game servers; the app's session key is kept in the device's Keychain, and our server keeps only a one-way hash of it. Apart from that data, our apps do not transmit personal data to us, so there is nothing else on our side that could be exposed.</p>`],
     ['your-rights', 'Your Rights', `
-        <p>For HazMat Scanner, AURA Calendar and WarDecks: Leagues, we hold no personal data about you to access, correct, or delete. You can delete your own data at any time by deleting it in the app, deleting the app, or removing the app's data from your iCloud settings. What Aura Cycle and Aura Sleep saved in Apple Health can be reviewed and deleted in the Health app at any time.</p>
-        <p>If you have a FedLog account, you can see and correct your community information in the app, stop sharing it at any time, and permanently delete your account and its data with <strong>Delete Account</strong> in FedLog's settings. You can also write to us to request a copy of your FedLog data or its deletion, and we will respond within 30 days. If you have any concerns, you may contact us at any time.</p>`],
+        <p>For HazMat Scanner and AURA Calendar, we hold no personal data about you to access, correct, or delete. You can delete your own data at any time by deleting it in the app, deleting the app, or removing the app's data from your iCloud settings. What Aura Cycle and Aura Sleep saved in Apple Health can be reviewed and deleted in the Health app at any time.</p>
+        <p>If you have a FedLog account, you can see and correct your community information in the app, stop sharing it at any time, and permanently delete your account and its data with <strong>Delete Account</strong> in FedLog's settings. You can also write to us to request a copy of your FedLog data or its deletion, and we will respond within 30 days.</p>
+        <p>For WarDecks: Leagues, you can permanently delete your account and online save with <strong>Delete Account</strong> in the app's Settings (see <a href="#wardecks">section 5</a>), or write to us to request a copy of your save or its deletion, and we will respond within 30 days. If you have any concerns, you may contact us at any time.</p>`],
     ['changes', 'Changes to This Policy', `
         <p>We may update this Privacy Policy from time to time. Any changes will be reflected on this page with an updated date. Continued use of our apps after changes constitutes acceptance of the updated policy.</p>`],
     ['contact', 'Contact Us', `
@@ -124,10 +142,10 @@ const SECTIONS = [
 ];
 
 const GLANCE = [
-    ['user', 'No accounts needed', 'Only FedLog’s optional community features use one.'],
+    ['user', 'No accounts needed', 'Only FedLog’s community features and the WarDecks: Leagues online save use one.'],
     ['eye', 'No tracking', 'No analytics, ads or crash reporting tools.'],
     ['lock', 'Never sold', 'We do not sell your data or use it for ads.'],
-    ['device', 'Stays with you', 'Your data stays on your device and in your own iCloud unless you choose to share it.'],
+    ['device', 'Stays with you', 'Your data stays on your device and in your own iCloud, unless you share it or play WarDecks: Leagues online.'],
 ];
 
 const body = `
@@ -185,7 +203,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 export const htmlPrivacy = sitePage({
     title: 'Privacy Policy · Danloud Labs LLC',
-    description: 'Privacy Policy for the apps published by Danloud Labs LLC: HazMat Scanner, FedLog, AURA Calendar and WarDecks: Leagues. No tracking, no ads, no data sold; AURA Calendar Health features and FedLog community features explained.',
+    description: 'Privacy Policy for the apps published by Danloud Labs LLC: HazMat Scanner, FedLog, AURA Calendar and WarDecks: Leagues. No tracking, no ads, no data sold; AURA Calendar Health features, FedLog community features and the WarDecks: Leagues online save explained.',
     path: '/privacy',
     active: 'privacy',
     back: { href: '/', label: 'Home' },
