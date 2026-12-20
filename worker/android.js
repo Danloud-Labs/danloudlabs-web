@@ -1,24 +1,34 @@
-import { cssSubPaginas } from './styles.js';
+// =====================================================================================
+// Danloud Labs website: Android apps  ->  /android-apps  (also /android)
+// No Android app is out yet: the page says so and points to the apps that are.
+// =====================================================================================
 
-export const htmlAndroid = `
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Android Apps - Danloud Labs</title>
-        <link rel="icon" type="image/webp" href="https://raw.githubusercontent.com/Danloud-Labs/danloudlabs-assets/main/icons/danloudlabs.webp">
+import { SITE } from './site-data.js';
+import { ICONS, sitePage } from './site-layout.js';
 
-    <style>
-        ${cssSubPaginas} 
-        body::before { background-image: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url('https://raw.githubusercontent.com/Danloud-Labs/danloudlabs-assets/main/wallpapers/home.wall.webp'); }
-    </style>
-</head>
-<body>
-    <a href="/" class="back-btn">← Back to Home</a>
-    <div class="content-wrapper">
+const NOTIFY_MAIL = `mailto:${SITE.email}?subject=${encodeURIComponent('[Android] Keep me posted')}&body=${encodeURIComponent('Hi Danloud Labs,\n\nPlease let me know when your first Android app is available.\n')}`;
+
+const body = `
+<main>
+<section class="page-head">
+    <div class="wrap">
+        <span class="eyebrow">Technology &amp; Apps</span>
         <h1>Android Applications</h1>
-        <p>Powerful and accessible mobile solutions for Android devices.</p>
+        <p class="lead">Our first Android apps are on the way. Until then, every Danloud Labs app is available for iPhone, iPad and Mac.</p>
+        <div class="cta-row" style="justify-content:flex-start;margin-top:24px;flex-wrap:wrap;gap:12px">
+            <a class="btn btn-primary" href="/ios-apps">${ICONS.phone} See the iOS apps</a>
+            <a class="btn btn-ghost" href="/macos-apps">${ICONS.mac} See the Mac apps</a>
+            <a class="btn btn-ghost" href="${NOTIFY_MAIL}">${ICONS.mail} Get notified</a>
+        </div>
     </div>
-</body>
-</html>
-`;
+</section>
+</main>`;
+
+export const htmlAndroid = sitePage({
+    title: 'Android Applications · Danloud Labs',
+    description: 'Android apps by Danloud Labs LLC are coming soon. Explore our iOS and Mac apps in the meantime.',
+    path: '/android-apps',
+    active: 'apps',
+    back: { href: '/', label: 'Home' },
+    body,
+});

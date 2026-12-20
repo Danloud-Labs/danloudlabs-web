@@ -16,7 +16,7 @@ const SUPPORT_APPS = [
     { key: 'aura', slug: 'aura-calendar', status: 'On the App Store', st: '#4ade80' },
     { key: 'hazmat', slug: 'hazmat-scanner', status: 'On the App Store', st: '#4ade80' },
     { key: 'fedlog', slug: 'fedlog', status: 'Beta on TestFlight', st: '#fbbf24' },
-    { key: 'wardecks', slug: 'wardecks', status: 'In development', st: '#a49cae' },
+    { key: 'wardecks', slug: 'wardecks', status: 'Public beta on TestFlight', st: '#fbbf24' },
 ];
 
 // ---------- FAQ ----------
@@ -264,7 +264,7 @@ const body = `
             <div class="status-card" style="margin-bottom:14px">
                 <img src="${a.icon}" alt="">
                 <div><b>${esc(a.name)}</b> <span class="chip" style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--line2);color:${s.st};margin-left:6px">${esc(s.status)}</span>
-                <p>${k === 'fedlog' ? 'Being tested with a group of beta testers before its App Store release.' : 'In development. Support opens when it reaches the App Store.'}</p></div>
+                <p>${k === 'fedlog' ? 'Being tested with a group of beta testers before its App Store release.' : 'Public beta on TestFlight: join it from the <a href="/ios/wardecks" style="color:inherit;text-decoration:underline">WarDecks page</a>. For beta feedback, write to us below.'}</p></div>
             </div>`; }).join('')}
         </div>
     </div>
