@@ -45,7 +45,7 @@ export const SITE_APPS = [
         banner: asset('apps/fedlog-banner.webp'),
         color: '#f5c542',
         glow: 'rgba(245, 197, 66, 0.35)',
-        short: 'Tactical shift logging, OPM overtime cap tracking, and verified officer utilities.',
+        short: 'Shift and pay tracking under COPRA, premium pay cap tracking, and verified officer utilities.',
         platforms: 'iOS',
     },
     {

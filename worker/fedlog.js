@@ -2,7 +2,8 @@
 // Danloud Labs website: FedLog  ->  /ios/fedlog  (also /fedlog)
 // FedLog is in beta on TestFlight. When it reaches the App Store, set APP_STORE below:
 // the beta buttons turn into the App Store button on their own.
-// Facts come from the app (tools, paywall, Rotation Manager); keep prices in step with it.
+// Facts come from the app (tools, paywall, Free vs Pro table, Rotation Manager); keep prices in step with it.
+// Screenshots: iPhone 18 Pro simulator with the sample officer (-debugDemo 1), Dec 2026.
 // =====================================================================================
 
 import { SITE, SITE_APPS, asset } from './site-data.js';
@@ -22,62 +23,76 @@ const primaryButton = APP_STORE
 const phone = (name, alt, cls = '') => `<span class="phone ${cls}"><img src="${shot(name)}" alt="${esc(alt)}" loading="lazy"></span>`;
 
 const STATS = [
-    ['15 days', 'free trial'],
-    ['9', 'officer tools'],
+    ['Free', 'pay & calendar'],
+    ['15 days', 'Pro free trial'],
+    ['8', 'officer tools'],
+    ['COPRA', 'pay rules'],
     ['4', 'calendar views'],
-    ['OPM', 'locality pay tables'],
-    ['3', 'shift types'],
 ];
 
 // Big feature blocks, each with its screenshot.
 const BLOCKS = [
     {
-        img: 'dashboard', eyebrow: 'Dashboard', title: 'Your premium pay cap, always in sight.',
-        text: 'A live gauge shows how close you are to the premium pay limit, including an approved waiver, and how much room is left. Tap it to project the rest of the year.',
-        list: ['Regular hourly rate from your grade and step', 'Current pay period earnings', 'Annual base and total annual pay (base plus capped premiums)', 'Annual and sick leave balances, with your use-or-lose hours'],
+        img: 'dashboard', eyebrow: 'Dashboard', title: 'Today, tomorrow and your cap at a glance.',
+        text: 'Open FedLog and see your tour and overtime for today and tomorrow, with your notes, then the premium pay cap for the fiscal year and your pay for the calendar year.',
+        list: ['Today and Tomorrow card with schedule, overtime and day notes', 'Premium pay cap gauge for the fiscal year, with an approved waiver', 'Lieu holiday notices worked out with OPM’s general rule', 'Annual and sick leave, use-or-lose and restored leave'],
     },
     {
         img: 'calendar', eyebrow: 'Calendar', title: 'Every day shows what it pays.',
-        text: 'Your schedule with the earnings of each day, RDOs, holidays, leave and overtime at a glance. Today’s summary breaks the day into regular pay, night differential and premiums.',
-        list: ['Calendar, Pay Period, Payroll and Fiscal views', 'Log overtime and leave from any day', 'Share or export your schedule as a PDF'],
+        text: 'Your schedule with the earnings of each day, RDOs, holidays, leave and overtime. Today’s summary breaks the day into regular pay, Sunday and holiday premium, night differential and overtime.',
+        list: ['Log overtime, leave, schedule changes and RDO swaps', 'Tap a day twice to write a note on it', 'Warning lights for clashes and short rest between shifts', 'Pay Period, Payroll and Fiscal views and PDF reports with Pro'],
         flip: true,
     },
     {
-        img: 'rotation', eyebrow: 'Rotation Manager', title: 'Your rotation, applied in one tap.',
-        text: 'Pick a preset port rotation, or build your own sliding or fixed schedule with its RDO phases, set your tour of duty, and apply it to today, the future or the whole calendar.',
-        list: ['Preset port rotations', 'Custom rotations: 8-hour standard sliding, AWS 10-hour and more', 'Tour of duty with morning, swing or overnight shifts'],
+        img: 'onboarding-pay', eyebrow: 'Pay', title: 'Paid the COPRA way.',
+        text: 'CBP Officers and Agriculture Specialists are paid premiums under COPRA (19 U.S.C. 267), not the usual title 5 rules. FedLog follows it: Sunday and holiday premium for the hours worked, the night differential by majority of the tour, and overtime at double time.',
+        list: ['Sunday premium 50%, holiday premium 100%', 'Night differential 15% or 20% for the whole tour', 'OPM locality and special rate tables for your grade and step', 'Holidays declared by Executive Order, like Christmas Eve 2026'],
     },
     {
-        img: 'pay-table', eyebrow: 'Pay & profile', title: 'Built on the official pay tables.',
-        text: 'Set your field office, port of entry, grade and step, and FedLog resolves your OPM locality table, locality percentage and hourly rate. Promotions and step increases go in your career timeline.',
-        list: ['OPM pay tables with locality adjustment', 'LEO pay schedules', 'Career timeline for promotions, steps and transfers'],
+        img: 'rotation', eyebrow: 'Rotation Manager', title: 'Your rotation, filled in for the year.',
+        text: 'Set your rotation once and every RDO lands on its own: standard or AWS, sliding or fixed, or a custom rotation of your own. Holidays on your days off move to their lieu day automatically.',
+        list: ['Standard 8-hour and AWS 9, 10 and 12-hour schedules', 'Rotating or fixed days off, with the phase you are on', 'Federal holiday conflicts for this year and next', 'Apply a schedule change from any date'],
         flip: true,
+    },
+    {
+        img: 'setup-grade', eyebrow: 'Guided setup', title: 'Set up in a couple of minutes.',
+        text: 'A short tour shows what FedLog does, then six steps set your role, port, grade and step, tour of duty, rotation phase and leave. Your hourly rate updates as you pick your grade and step.',
+        list: ['Port of Entry search by city, airport code or name', 'This week and next previewed before you finish', 'EOD date and prior service set your leave accrual', 'Leave balances can wait: a notice reminds you'],
     },
 ];
 
 const TOOLS = [
-    ['swap', 'Swap Center', 'Browse mutual transfer requests, post your profile, and connect with other officers nationwide.', '#4f8cff', true],
+    ['swap', 'Swap Center', 'Browse mutual transfer requests from officers nationwide. Posting and answering swaps comes with Pro.', '#4f8cff', true],
+    ['team', 'Teammates', 'See who is on shift at your port. Connecting with teammates comes with Pro, and nothing is shared without your consent.', '#ff6fb0', true],
     ['chart', 'Port Comparison', 'Compare base salaries, locality rate adjustments and premium pay cap projections across Ports of Entry.', '#e0b84a', false],
     ['contacts', 'Directory', 'Phone numbers, operational hours and physical addresses of all Ports of Entry and Field Offices.', '#4ade80', false],
     ['book', 'Literature', 'A digital pocket field guide compiled from official sources for rapid reference on immigration laws, admissibility and regulations.', '#b48cff', false],
     ['retire', 'Retirement', 'LEO pension estimates, TSP withdrawal rules, FERS supplements and retirement agency directories.', '#5fe0ff', false],
-    ['team', 'Teammates', 'See the daily shifts, rotations, RDOs and leave status of the colleagues at your port who use FedLog.', '#ff6fb0', true],
     ['medic', 'Officer Safety & Medical', 'Tactical trauma protocols (M.A.R.C.H.), CPR pulse, CDC pet screener, port health stations with GPS and DOL OWCP injury claims.', '#f87171', false],
     ['heart', 'Benefits & Health', 'Compare federal health plans side by side, analyze dental and vision coverage, estimate family costs and FEHB retirement rules.', '#a78bfa', false],
-    ['flame', 'HazMat & Chemical Response', 'ERG 2024, a camera placard and UN scanner, the chemical database, isolation distances and road and rail tanker shapes.', '#ff7a1a', false],
+];
+
+// What stays free: everything that keeps pay right.
+const FREE = [
+    ['Pay, premiums and the cap', 'Every premium worked out for your tour, and the premium pay cap tracker.'],
+    ['Calendar, notes and alerts', 'Log overtime, leave and schedule changes; warning lights and day notes.'],
+    ['Ticket Editor', 'Review and fix any overtime ticket, old ones included.'],
+    ['This year’s holidays and lieu days', 'Plus one custom rotation and a look at the Swap Center and Teammates.'],
 ];
 
 const PRO = [
-    ['Swap Center & Port Comparison', 'Post trades in real time and compare ports side by side.'],
-    ['Teammates & Directory', 'Your colleagues’ schedules and every station’s contacts.'],
-    ['Earnings & premium pay cap tracker', 'Rates, differentials and overrides, so you do not work past the cap.'],
-    ['Literature & Retirement', 'Handbook search, retirement estimates and leave payouts.'],
-    ['Custom rotations & premium views', 'Saved rotations plus the Pay Period, Payroll and Fiscal calendars.'],
+    ['Planning', 'Upcoming days, next year’s holidays and conflicts, cap projection, past and future pay periods.'],
+    ['Pay Period, Payroll & Fiscal views', 'The same days grouped the way your checks and the cap count them.'],
+    ['PDF reports', 'Annual Earnings Report and Pay Period Calendar.'],
+    ['Your port', 'Post and answer swaps, connect with teammates, and Port Comparison.'],
+    ['Every tool', 'Retirement, Benefits & Health, Officer Safety & Medical, Directory and Literature.'],
+    ['Unlimited custom rotations', 'As many rotations as you need.'],
 ];
 
 const GALLERY = [
-    ['dashboard', 'Dashboard'], ['calendar', 'Calendar'], ['rotation', 'Rotation Manager'], ['tools', 'Tools'],
-    ['tools-2', 'Safety, benefits and HazMat'], ['pay-table', 'OPM pay steps'], ['settings', 'Profile & pay settings'], ['splash', 'FedLog'],
+    ['welcome', 'Welcome'], ['dashboard', 'Dashboard'], ['calendar', 'Calendar'], ['rotation', 'Rotation'],
+    ['tools', 'Tools'], ['onboarding-holidays', 'Holidays and the cap'], ['setup-phase', 'Rotation phase in setup'],
+    ['free-vs-pro', 'Free and Pro'], ['settings', 'Profile & pay settings'],
 ];
 
 const body = `
@@ -88,15 +103,15 @@ const body = `
         <div>
             <div class="who"><img src="${app.icon}" alt="FedLog icon"><div><b style="font-size:17px">FedLog</b><small>Secure Duty &amp; Premium Tracker</small></div></div>
             <h1>Your duty. Your pay. <span class="hot" style="background:linear-gradient(135deg,#f7d774,#e0b84a 55%,#c9922e);-webkit-background-clip:text;background-clip:text">Your port.</span></h1>
-            <p class="lead">FedLog is the shift and pay companion for federal officers at the Ports of Entry. Track your premium pay cap, plan your rotation, see what every day pays and keep the tools you use on duty in one secure app.</p>
+            <p class="lead">FedLog is the shift and pay companion for CBP Officers and Agriculture Specialists at the Ports of Entry. See what every shift pays under COPRA, track your premium pay cap, plan your rotation and keep the tools you use on duty in one secure app.</p>
             <div class="badges">
-                <span class="hot" style="color:#1a1405">Beta on TestFlight</span><span>iPhone</span><span>OPM pay tables</span><span>No account needed</span><span>Verified community</span>
+                <span class="hot" style="color:#1a1405">Beta on TestFlight</span><span>iPhone</span><span>COPRA pay rules</span><span>No account needed</span><span>Verified community</span>
             </div>
             <div class="cta-row" style="margin-top:24px">
                 ${primaryButton}
                 <a class="btn btn-ghost" href="#tools">Explore the tools</a>
             </div>
-            <p class="note">${APP_STORE ? 'Free download with a 15-day free trial of FedLog Pro.' : 'FedLog is in beta testing and coming soon to the App Store. Officers can ask to join the beta.'}</p>
+            <p class="note">${APP_STORE ? 'Free download. Pay, calendar and the cap stay free; try FedLog Pro free for 15 days.' : 'FedLog is in beta testing and coming soon to the App Store. Officers can ask to join the beta.'}</p>
         </div>
         <div class="devices" aria-hidden="true">
             ${phone('calendar', '', 'back')}
@@ -128,8 +143,8 @@ const body = `
         <div class="section-head reveal">
             <div>
                 <span class="eyebrow">FedLog utilities</span>
-                <h2>Nine tools for the job.</h2>
-                <p class="lead">Reference, community and safety tools built around the work at the Ports of Entry.</p>
+                <h2>Eight tools for the job.</h2>
+                <p class="lead">Reference, community and safety tools built around the work at the Ports of Entry. They come with FedLog Pro; anyone can look around the Swap Center and Teammates.</p>
             </div>
         </div>
         <div class="tools-grid">${TOOLS.map(([icon, name, text, color, verified]) => `
@@ -161,19 +176,24 @@ const body = `
 <section id="pricing">
     <div class="wrap">
         <div class="section-head reveal">
-            <div><span class="eyebrow">FedLog Pro</span><h2>Try everything free for 15 days.</h2>
-            <p class="lead">Then keep FedLog Pro with a monthly or yearly subscription, processed securely by the App Store.</p></div>
+            <div><span class="eyebrow">Free and Pro</span><h2>Free where it counts. Pro for the rest.</h2>
+            <p class="lead">Everything that keeps your pay right is free. FedLog Pro adds planning, reports, your port and every tool: try it free for 15 days, then keep it with a monthly or yearly subscription through the App Store.</p></div>
         </div>
-        <div class="pricing">
+        <div class="pricing" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
             <div class="plan reveal">
-                <span class="eyebrow">Plans</span>
+                <span class="eyebrow">Free</span>
+                <div class="price">$0 <small>forever</small></div>
+                <ul style="margin-top:12px">${FREE.map(([t, d]) => `<li><span><b style="color:var(--fg)">${esc(t)}</b><br><span style="color:var(--muted);font-size:13.8px">${esc(d)}</span></span></li>`).join('')}</ul>
+            </div>
+            <div class="plan reveal">
+                <span class="eyebrow">FedLog Pro</span>
                 <div class="price">$4.99 <small>per month</small></div>
                 <div class="price" style="font-size:30px;margin-top:0">$29.99 <small>per year</small></div>
                 <p style="margin-top:10px">Start with the 15-day free trial. Subscriptions renew automatically until you cancel; manage or cancel anytime in Settings → [your name] → Subscriptions.</p>
                 <div class="foot">US prices; they may vary by country.</div>
             </div>
             <div class="plan pro reveal">
-                <span class="eyebrow">Included with Pro</span>
+                <span class="eyebrow">Pro adds</span>
                 <ul style="margin-top:12px">${PRO.map(([t, d]) => `<li><span><b style="color:var(--fg)">${esc(t)}</b><br><span style="color:var(--muted);font-size:13.8px">${esc(d)}</span></span></li>`).join('')}</ul>
                 <div class="cta-row" style="justify-content:flex-start;margin-top:20px">${primaryButton}</div>
             </div>
@@ -220,7 +240,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 export const htmlFedLog = sitePage({
     title: 'FedLog · Secure Duty & Premium Tracker',
-    description: 'FedLog for iPhone: premium pay cap tracking, shift rotations, daily earnings, OPM pay tables and nine officer tools for the Ports of Entry. Now in beta.',
+    description: 'FedLog for iPhone: pay under COPRA, premium pay cap tracking, shift rotations, lieu holidays, leave and eight officer tools for CBP Officers and Agriculture Specialists. Now in beta.',
     path: '/ios/fedlog',
     ogImage: shot('dashboard'),
     icon: app.icon,
