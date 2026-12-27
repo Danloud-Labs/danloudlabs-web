@@ -19,6 +19,7 @@ import { handleAuraCalendar } from './aura-routes.js';   // AURA Calendar: pági
 import { htmlWarDecks } from './wardecks.js';
 import { htmlAuraSign } from './aurasign.js';           // AuraSign: signature studio
 import { htmlHazMat } from './hazmat.js';
+import { htmlPlantSim } from './plantsim.js';           // My Plant Simulator: cozy plant game
 
 // Soporte, Privacidad y Herramientas Pro
 import { htmlSupport } from './support.js';
@@ -89,6 +90,7 @@ if (path === '/software-tools' || path === '/software') return Response.redirect
 if (path === '/ios/fedlog' || path === '/fedlog') return new Response(htmlFedLog, { headers });
 if (path === '/ios/wardecks' || path === '/wardecks') return new Response(htmlWarDecks, { headers });
 if (path === '/ios/aurasign' || path === '/aurasign') return new Response(htmlAuraSign, { headers });
+if (path === '/ios/myplantsimulator' || path === '/myplantsimulator') return new Response(htmlPlantSim, { headers });
 if (path === '/ios/hazmat-scanner' || path === '/hazmat' || path === '/hazmat-scanner') return new Response(htmlHazMat, { headers });
 
 // Soporte, Privacidad y Herramientas
