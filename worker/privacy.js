@@ -7,7 +7,7 @@ import { SITE, SITE_APPS } from './site-data.js';
 import { ICONS, sitePage } from './site-layout.js';
 
 const EFFECTIVE = 'August 24, 2026';
-const LAST_UPDATED = 'December 12, 2026';
+const LAST_UPDATED = 'December 27, 2026';
 
 const app = (slug) => SITE_APPS.find((a) => a.slug === slug);
 
@@ -17,6 +17,7 @@ const COVERED = [
     ['fedlog', '<strong>FedLog</strong>'],
     ['aura-calendar', '<strong>AURA Calendar</strong> (iPhone, iPad and Apple TV)'],
     ['wardecks', '<strong>WarDecks: Leagues</strong>'],
+    ['myplantsimulator', '<strong>My Plant Simulator</strong>'],
 ];
 
 const PERMISSIONS = [
@@ -25,8 +26,8 @@ const PERMISSIONS = [
     ['calendar', 'Calendars:', 'Used to show the events from the calendars you choose. In AURA Calendar you can also create and edit events in a calendar you pick. Your events stay in your calendars and are never sent to us.'],
     ['check', 'Reminders:', 'In AURA Calendar, used to keep your tasks in step with the Reminders lists you choose.'],
     ['pin', 'Location:', 'In AURA Calendar, used to show the local weather for weather themes and widgets, and for location-based reminders that alert you when you arrive at or leave a place. "Always" access is only needed so a location reminder can alert you while the app is closed. Your location is never sent to us.'],
-    ['mic', 'Microphone:', 'In AURA Calendar, used only to record the voice memos you add to your journal entries. Recordings stay on your device and in your own iCloud.'],
-    ['bell', 'Notifications and Alarms:', 'Used to alert you about your events and tasks, and in AURA Calendar to sound alarms for tasks you mark as urgent.'],
+    ['mic', 'Microphone:', 'In AURA Calendar, used only to record the voice memos you add to your journal entries. Recordings stay on your device and in your own iCloud. In My Plant Simulator, used only while you record a song for your plants; songs stay on your device (see <a href="#myplantsimulator">section 6</a>).'],
+    ['bell', 'Notifications and Alarms:', 'Used to alert you about your events and tasks, and in AURA Calendar to sound alarms for tasks you mark as urgent. In My Plant Simulator, used to remind you when a plant needs water.'],
     ['wave', 'Siri and Shortcuts:', "In AURA Calendar, lets you add events and tasks or ask for today's agenda by voice. Requests are handled by Apple under Apple's privacy policy."],
     ['heart', 'Apple Health:', 'In AURA Calendar, used only by the optional Aura Cycle and Aura Sleep features, and only after you turn them on. Health data is read from and saved to Apple Health on your device and is never sent to us. See <a href="#aura-health">section 3</a>.'],
     ['lock', 'Face ID:', 'In AURA Calendar, used only if you turn on "Lock with Face ID" for Aura Cycle. Face ID is handled entirely by iOS; the app only learns whether you were recognized.'],
@@ -35,14 +36,14 @@ const PERMISSIONS = [
 const SECTIONS = [
     ['data-collection', 'Data Collection', `
         <p>Our applications are designed with a privacy-first approach. We do not sell your personal data, we do not use it for advertising, and we do not track you across apps or websites.</p>
-        <p>HazMat Scanner and AURA Calendar do not collect any personal data, and we do not receive any information about you or how you use them. There are no accounts to create in these apps.</p>
+        <p>HazMat Scanner, AURA Calendar and My Plant Simulator do not collect any personal data, and we do not receive any information about you or how you use them. There are no accounts to create in these apps.</p>
         <p>WarDecks: Leagues keeps your online game save (your heroes, gems, coins, items and matches) on our server, tied to your Game Center player, so it can be played online and restored on any device. What it keeps and how to delete it is described in <a href="#wardecks">section 5</a>.</p>
         <p>FedLog works the same way unless you choose to use its optional community features (the Swap Center and Teammates). Those features require a FedLog account, and the information you provide for them is described in <a href="#fedlog">section 4</a>.</p>
         <h3>Information We Do NOT Collect</h3>
         <ul>
             <li>Names, email addresses, or contact information (unless you choose to write to us for support, or create a FedLog account; WarDecks: Leagues keeps only your Game Center nickname)</li>
             <li>Location data (when an app uses your location, it is used on your device and is never sent to us)</li>
-            <li>Your calendar events, reminders, tasks, notes, journal entries, or voice memos (in FedLog, your schedule, pay and leave stay on your device unless you choose to share parts of your schedule in Teammates)</li>
+            <li>Your calendar events, reminders, tasks, notes, journal entries, voice memos, or the songs you record in My Plant Simulator (in FedLog, your schedule, pay and leave stay on your device unless you choose to share parts of your schedule in Teammates)</li>
             <li>Browsing or search history</li>
             <li>Device identifiers for tracking purposes</li>
             <li>Photos, videos, or camera data beyond on-device processing (except a FedLog profile photo you choose to add to your community profile)</li>
@@ -108,6 +109,23 @@ const SECTIONS = [
         <p>In online matches and rankings, other players see your Game Center nickname, your player card, the heroes you play and your results. A match you played against another player also appears in their match history.</p>
         <h3>Keeping and deleting it</h3>
         <p>Your save is kept while your account exists. To delete it, open <strong>Settings</strong> in WarDecks: Leagues and use <strong>Delete Account</strong> under Leagues Account: it permanently erases your account, your save, your match history and your purchase records from our server. Matches you played against other players stay in their history without your name. Purchases are not refunded; Apple keeps its own record of them under its policy. You can also ask us to delete your account at the email below. Deleting the app alone does not delete your online save.</p>`],
+    ['myplantsimulator', 'My Plant Simulator', `
+        <p>My Plant Simulator is played entirely on your iPhone. There is no account and no sign-in, the game has no ads, and we do not collect any data from it.</p>
+        <h3>What stays on your iPhone</h3>
+        <ul>
+            <li><strong>Your garden:</strong> your plants, homes, coins, level, items and settings.</li>
+            <li><strong>Your plant photos:</strong> pictures and timelapses the game makes of your virtual plants. The game does not use your camera or read your photo library.</li>
+            <li><strong>Your songs:</strong> if you choose to sing to a plant, the game asks for the microphone and records only between the moment you start and stop a song. Songs are saved on your iPhone and are never uploaded; we cannot hear them.</li>
+        </ul>
+        <p>If you back up your iPhone, Apple may include this data in your own backup, under <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple's Privacy Policy</a>. We have no access to it.</p>
+        <h3>Reminders</h3>
+        <p>If you allow notifications, the game reminds you when a plant needs water. Reminders are created on your iPhone; no server is involved.</p>
+        <h3>Coin packs</h3>
+        <p>Coin packs are optional In-App Purchases processed by Apple. To add your coins only once, the game keeps Apple's transaction ID on your iPhone. We never receive your payment details, name, email or Apple Account from the game.</p>
+        <h3>Sharing</h3>
+        <p>A photo or timelapse leaves the game only when you tap Share and choose where to send it.</p>
+        <h3>Deleting it</h3>
+        <p>You can delete any photo or song in the game. Deleting the app deletes your whole garden, photos and songs from your iPhone. You can turn off the microphone or notifications at any time in the iPhone's Settings.</p>`],
     ['third-parties', 'Apple Services and Third Parties', `
         <p>Our apps do not include any third-party analytics SDKs, advertising frameworks, crash reporting tools, or tracking technologies. We do not sell or share your data with third parties for advertising or any other purpose of their own.</p>
         <p>FedLog's optional community features use two service providers that process data only on our behalf: <strong>Google Firebase</strong> (account sign-in and the community database) and <strong>Twilio SendGrid</strong> (sending the verification code to your government email address). See <a href="#fedlog">section 4</a>.</p>
@@ -128,7 +146,7 @@ const SECTIONS = [
     ['security', 'Security', `
         <p>Data on your device benefits from the security protections built into iOS, iPadOS and tvOS, including device encryption and app sandboxing, and data in iCloud is protected by Apple. The Aura Cycle and Aura Sleep details that Apple Health has no place for are also encrypted by AURA Calendar itself, with a key kept in this device's Keychain. FedLog community data is encrypted in transit and at rest by Google Firebase and protected by access rules that allow only signed-in FedLog users to read it and only you to change your own profile and Teammates entry. The WarDecks: Leagues save travels only over encrypted connections (HTTPS) and is stored on our game servers; the app's session key is kept in the device's Keychain, and our server keeps only a one-way hash of it. Apart from that data, our apps do not transmit personal data to us, so there is nothing else on our side that could be exposed.</p>`],
     ['your-rights', 'Your Rights', `
-        <p>For HazMat Scanner and AURA Calendar, we hold no personal data about you to access, correct, or delete. You can delete your own data at any time by deleting it in the app, deleting the app, or removing the app's data from your iCloud settings. What Aura Cycle and Aura Sleep saved in Apple Health can be reviewed and deleted in the Health app at any time.</p>
+        <p>For HazMat Scanner, AURA Calendar and My Plant Simulator, we hold no personal data about you to access, correct, or delete. You can delete your own data at any time by deleting it in the app, deleting the app, or removing the app's data from your iCloud settings. What Aura Cycle and Aura Sleep saved in Apple Health can be reviewed and deleted in the Health app at any time.</p>
         <p>If you have a FedLog account, you can see and correct your community information in the app, stop sharing it at any time, and permanently delete your account and its data with <strong>Delete Account</strong> in FedLog's settings. You can also write to us to request a copy of your FedLog data or its deletion, and we will respond within 30 days.</p>
         <p>For WarDecks: Leagues, you can permanently delete your account and online save with <strong>Delete Account</strong> in the app's Settings (see <a href="#wardecks">section 5</a>), or write to us to request a copy of your save or its deletion, and we will respond within 30 days. If you have any concerns, you may contact us at any time.</p>`],
     ['changes', 'Changes to This Policy', `
@@ -203,7 +221,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 export const htmlPrivacy = sitePage({
     title: 'Privacy Policy · Danloud Labs LLC',
-    description: 'Privacy Policy for the apps published by Danloud Labs LLC: HazMat Scanner, FedLog, AURA Calendar and WarDecks: Leagues. No tracking, no ads, no data sold; AURA Calendar Health features, FedLog community features and the WarDecks: Leagues online save explained.',
+    description: 'Privacy Policy for the apps published by Danloud Labs LLC: HazMat Scanner, FedLog, AURA Calendar, WarDecks: Leagues and My Plant Simulator. No tracking, no ads, no data sold; AURA Calendar Health features, FedLog community features and the WarDecks: Leagues online save explained.',
     path: '/privacy',
     active: 'privacy',
     back: { href: '/', label: 'Home' },
