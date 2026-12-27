@@ -23,7 +23,7 @@ const body = `
 
 export const htmlIOS = sitePage({
     title: 'iOS Applications · Danloud Labs',
-    description: 'Native, high-performance apps for iPhone, iPad and Apple TV by Danloud Labs LLC: AURA Calendar, HazMat Scanner, FedLog and WarDecks: Leagues.',
+    description: 'Native, high-performance apps for iPhone, iPad and Apple TV by Danloud Labs LLC: AURA Calendar, HazMat Scanner, FedLog, WarDecks: Leagues, AuraSign and My Plant Simulator.',
     path: '/ios-apps',
     active: 'apps',
     back: { href: '/', label: 'Home' },

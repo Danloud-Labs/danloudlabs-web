@@ -16,6 +16,7 @@ AURA Calendar's own pages live in their own repo: `Danloud-Labs/aura-calendar-we
 | Amaphest | `/amaphest-amalion-progenitor` (+ `/characters`, `/characters/<slug>`, `/universe`, `/gallery`), `/amaphest` | `worker/amaphest*.js` | New design (characters, factions, universe) |
 | Mega Man X9: Apex-Primal | `/mmx9-beastwars-fm` (+ `/story`, `/characters`, `/characters/<slug>`, `/mavericks`, `/weapons`, `/locations`, `/soundtrack`, `/universe`), `/mmx9` | `worker/mmx9*.js` | New design (fan project; blue and dark violet palette) |
 | WarDecks: Leagues | `/ios/wardecks`, `/wardecks` | `worker/wardecks.js` | New design (beta; set `APP_STORE` when live) |
+| My Plant Simulator | `/ios/myplantsimulator`, `/myplantsimulator` | `worker/plantsim.js` | New design (coming soon; set `APP_STORE` when live) |
 | Everything else | | | Old design, unchanged |
 
 ## Structure
@@ -40,6 +41,8 @@ danloudlabs-web/
 │   ├── hazmat.js       HazMat Scanner page, exports htmlHazMat
 │   ├── fedlog.js       FedLog page, exports htmlFedLog
 │   ├── wardecks.js     WarDecks: Leagues page, exports htmlWarDecks
+│   ├── plantsim.js     My Plant Simulator page, exports htmlPlantSim
+│   ├── plantsim-styles.js  My Plant Simulator CSS (cream paper, garden greens and wood)
 │   ├── amaphest.js     Amaphest pages + handleAmaphest(request) router
 │   ├── amaphest-data.js        Amaphest texts: main page, sections, gallery list
 │   ├── amaphest-characters.js  every character and faction (bios, roles, facts)
@@ -72,6 +75,8 @@ danloudlabs-web/
 │   ├── myncha-gallery.js    Myncha Gallery page: Videos and Images sections (gallery.json, read live)
 │   ├── myncha-characters.js Myncha Characters page (group tabs) and character profiles (/characters/<key>)
 │   ├── myncha-styles.js     Myncha CSS (gothic night: amethyst, diamond cyan, blood crimson)
+├── tools/plantsim_assets.py  converts the My Plant Simulator art (../MyPlantSimulator) into assets/apps/plantsim
+├── tools/plantsim_banner.mjs renders its 16:9 banner from that art
 ├── tools/fft2_assets.py    converts the FFT2 art (~/Downloads/FFT2 and the iCloud project) into assets/projects/fft2
 ├── tools/fft2_media.mjs    uploads the FFT2 trailer and music to R2 and writes assets/projects/fft2/soundtrack.json
 ├── tools/myncha_assets.py   converts the Myncha character art (~/Downloads/Myncha Art/Characters ) into assets/projects/myncha/characters

@@ -70,6 +70,17 @@ export const SITE_APPS = [
         short: 'Design, practice and sign: executive signatures from your name, drawn with a pen that feels real.',
         platforms: 'iPhone · iPad',
     },
+    {
+        slug: 'myplantsimulator',
+        name: 'My Plant Simulator',
+        href: '/ios/myplantsimulator',
+        icon: asset('apps/plantsim-icon.webp'),
+        banner: asset('apps/plantsim-banner.webp'),
+        color: '#7cc93f',
+        glow: 'rgba(124, 201, 63, 0.35)',
+        short: 'A cozy plant game that grows in real time: over 100 plants from seed to bloom and 25 homes to fill.',
+        platforms: 'iPhone',
+    },
 ];
 
 export const SITE_PLATFORMS = [
