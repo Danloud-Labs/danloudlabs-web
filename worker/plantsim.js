@@ -86,7 +86,7 @@ const FAQ = [
     ['Do I have to play all day?', 'No. Plants grow in real time, also while the game is closed, and most of them are happy with one visit a day.'],
     ['What if I forget a plant?', 'It wilts, but it is not lost. Water it and look after it, and it comes back.'],
     ['Does it need the internet?', 'No. The whole game works offline. You only need a connection to buy coins.'],
-    ['Where is my garden saved?', 'On your iPhone. There is no account, and your garden, photos and songs stay on your device.'],
+    ['Where is my garden saved?', 'On your iPhone. There is no account, and your garden, photos and songs stay on your device. Read our <a href="/privacy#myplantsimulator" style="color:#2f6f18;font-weight:700">Privacy Policy</a>.'],
 ];
 
 const phone = (name, alt) => `<div class="phone reveal">${img(`screens/${name}`, alt, 'loading="lazy" width="640" height="1390"')}</div>`;
