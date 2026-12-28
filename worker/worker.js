@@ -26,11 +26,16 @@ import { htmlSupport } from './support.js';
 import { htmlPrivacy } from './privacy.js';       // <-- REQUERIDO
 import { handleFFT2 } from './fft2.js';                  // Final Fantasy Tactics II (fan-made)
 import { htmlLeaveTracker } from './leave-tracker.js';
+import { handleFedLogAPI } from './fedlog-api.js';     // FedLog yearly data (/api/fedlog/v1/data.json)
 
 export default {
 async fetch(request) {
 const url = new URL(request.url);
 const path = url.pathname;
+// FedLog yearly data API: JSON, so before every HTML router.
+const fedlogApi = handleFedLogAPI(request);
+if (fedlogApi) return fedlogApi;
+
 // Encabezado estándar para renderizado HTML en Cloudflare Workers
 const headers = { 'content-type': 'text/html;charset=UTF-8' };
 
