@@ -28,7 +28,7 @@ const pop = (text, fill) => `<span class="pop" style="--g:${fill}"><span class="
 const head = (eye, title, lead) => `<div class="ps-head reveal"><span class="eye">${eye}</span><h2>${title}</h2><p class="lead">${lead}</p></div>`;
 
 // Width of each bloom's art (assets/apps/plantsim/hero), so every pot keeps the same size.
-const WIDTH = { daisy: 255, lavender: 311, monstera: 365, orchid: 264, peony: 338, rose: 346, succulent: 235, sunflower: 241, tulip: 297 };
+const WIDTH = { daisy: 258, lavender: 299, monstera: 355, orchid: 316, peony: 331, rose: 336, succulent: 241, sunflower: 244, tulip: 252 };
 // Left to right on the lawn; x1 leaves first on small screens, then x2.
 const ROW = [['peony', 'x1'], ['succulent', 'x2'], ['rose', ''], ['tulip', ''], ['sunflower', ''], ['orchid', ''], ['lavender', ''], ['daisy', 'x2'], ['monstera', 'x1']];
 
