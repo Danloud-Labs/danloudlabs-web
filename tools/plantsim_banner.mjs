@@ -13,7 +13,7 @@ const html = `<style>*{margin:0;box-sizing:border-box}body{width:1376px;height:7
 .g{position:absolute;inset:auto 0 0;height:640px;background:url(${art('scene/garden')}) center bottom/auto 100% repeat-x;-webkit-mask:linear-gradient(transparent,#000 18%)}
 .l{position:absolute;left:50%;top:44px;width:640px;transform:translateX(-50%);filter:drop-shadow(0 18px 22px rgba(30,40,10,.45))}
 .r{position:absolute;inset:auto 40px 96px;display:flex;align-items:flex-end}.r span{width:190px;display:flex;justify-content:center}.r span:nth-child(3){margin-left:auto}.r img{flex:none;filter:drop-shadow(0 10px 7px rgba(40,50,10,.4))}</style>
-<div class=g></div><img class=l src="${art('logo')}"><div class=r>${pots([['rose', 346], ['sunflower', 241], ['orchid', 264], ['lavender', 311]])}</div>`;
+<div class=g></div><img class=l src="${art('logo')}"><div class=r>${pots([['rose', 336], ['sunflower', 244], ['orchid', 315], ['lavender', 299]])}</div>`;
 const page = join(root, '.banner.html'), png = join(root, '.banner.png');
 await writeFile(page, html);
 const browser = await chromium.launch();
