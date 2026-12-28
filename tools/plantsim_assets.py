@@ -4,8 +4,7 @@
     python3 tools/plantsim_assets.py [game repo] [folder with the App Store screenshots]
 
 The game repo defaults to ../MyPlantSimulator. The screenshots folder (optional) holds
-`screenshots/iphone_6.9` (plain phones, cropped to the screen) and `screenshots-v2/iphone_6.9`
-(the painted App Store cards). The app icon goes to assets/apps/plantsim-icon.webp; the 16:9
+`raw/<screen>.jpg` (straight from the simulator, 1320x2868) and `iphone_6.9` (the painted App Store cards). The app icon goes to assets/apps/plantsim-icon.webp; the 16:9
 banner is rendered apart, by tools/plantsim_banner.mjs.
 """
 import sys
@@ -109,9 +108,9 @@ def home(name):
 
 
 def screenshots(n, name):
-    plain = Image.open(next((SHOTS / 'screenshots/iphone_6.9').glob(f'0{n}_*.jpg'))).convert('RGB')
-    save(plain.crop((170, 598, 1150, 2726)).resize((640, 1390), Image.LANCZOS), f'screens/{name}', 82)
-    card = Image.open(SHOTS / f'screenshots-v2/iphone_6.9/0{n}_1320x2868.jpg').convert('RGB')
+    plain = Image.open(SHOTS / f'raw/{name}.jpg').convert('RGB')
+    save(plain.resize((640, 1390), Image.LANCZOS), f'screens/{name}', 82)
+    card = Image.open(SHOTS / f'iphone_6.9/0{n}_1320x2868.jpg').convert('RGB')
     save(card.resize((720, 1564), Image.LANCZOS), f'cards/{name}', 82)
 
 
