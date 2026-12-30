@@ -110,6 +110,7 @@ section { padding: 72px 0; }
 .app-card .chip { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line2); color: var(--muted); background: rgba(255, 255, 255, 0.04); }
 .app-card .go { color: var(--c); font-weight: 600; display: inline-flex; align-items: center; gap: 5px; margin-left: auto; }
 .apps.featured { grid-template-columns: repeat(3, 1fr); }
+.apps.featured.games { grid-template-columns: repeat(2, 1fr); }
 .apps.featured .app-card:first-child { grid-column: 1 / -1; flex-direction: row; }
 .apps.featured .app-card:first-child .banner { flex: 1.35; aspect-ratio: auto; min-height: 320px; }
 .apps.featured .app-card:first-child .banner::after { inset: 0 0 0 auto; width: 40%; height: auto; background: linear-gradient(270deg, var(--card), transparent); }
@@ -193,7 +194,7 @@ footer a:hover { color: var(--fg); }
 @media (max-width: 640px) {
     section { padding: 52px 0; }
     .wrap { padding: 0 16px; }
-    .apps, .apps.featured { grid-template-columns: 1fr; }
+    .apps, .apps.featured, .apps.featured.games { grid-template-columns: 1fr; }
     .stats { grid-template-columns: repeat(2, 1fr); }
     .project, .project:nth-child(4), .project:nth-child(5) { grid-column: 1 / -1; }
     .contact .text { padding: 26px; }

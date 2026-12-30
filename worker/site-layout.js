@@ -62,6 +62,7 @@ export const ICONS = {
 const NAV = [
     ['Apps', '/ios-apps', 'apps'],
     ['Mac', '/macos-apps', 'mac'],
+    ['Games', '/games', 'games'],
     ['Projects', '/projects', 'projects'],
     ['Support', '/support', 'support'],
     ['Privacy', '/privacy', 'privacy'],
@@ -72,7 +73,8 @@ const MOBILE_NAV = [
     ['iOS Apps', '/ios-apps', 'iPhone, iPad, Apple TV'],
     ['macOS Apps', '/macos-apps', 'Creative tools for the Mac'],
     ['Android Apps', '/android-apps', 'Phones and tablets'],
-    ['Creative Projects', '/projects', 'Games, fan projects, stories'],
+    ['Games', '/games', 'Our own games'],
+    ['Creative Projects', '/projects', 'Fan projects and stories'],
     ['Support', '/support', 'Help and contact'],
     ['Privacy Policy', '/privacy', ''],
 ];
@@ -126,6 +128,7 @@ ${body}
             <a href="/ios-apps">iOS</a>
             <a href="/android-apps">Android</a>
             <a href="/macos-apps">macOS</a>
+            <a href="/games">Games</a>
             <a href="/support">Support</a>
             <a href="/privacy">Privacy Policy</a>
             <a href="mailto:${SITE.email}">${SITE.email}</a>

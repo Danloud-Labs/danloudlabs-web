@@ -2,7 +2,7 @@
 // Danloud Labs website: main page  ->  /
 // =====================================================================================
 
-import { SITE, SITE_APPS, SITE_PLATFORMS, SITE_PROJECTS, asset } from './site-data.js';
+import { SITE, SITE_APPS, SITE_GAMES, SITE_PLATFORMS, SITE_PROJECTS, asset } from './site-data.js';
 import { ICONS, appCard, esc, projectCard, sitePage } from './site-layout.js';
 import { MAC_APPS } from './macos-data.js';
 
@@ -11,6 +11,9 @@ const small = (svg) => svg.replace('<svg', '<svg width="16" height="16"');
 // How many of each the main page shows (the first ones in each list). The rest are only on
 // /ios-apps, /macos-apps and /projects, so new apps and projects go at the end of their list.
 const HOME_COUNT = { ios: 4, mac: 4, projects: 5 };
+
+// Games have their own section, so the apps section shows the other iOS apps.
+const iosApps = SITE_APPS.filter((a) => !SITE_GAMES.includes(a));
 
 const platformTiles = SITE_PLATFORMS.map((p) => `
 <a class="platform reveal" href="${p.href}" style="--c:${p.color}">
@@ -56,7 +59,7 @@ const body = `
             </div>
             <a class="btn btn-ghost btn-sm" href="/ios-apps">All iOS apps ${small(ICONS.arrow)}</a>
         </div>
-        <div class="apps featured">${SITE_APPS.slice(0, HOME_COUNT.ios).map(appCard).join('')}</div>
+        <div class="apps featured">${iosApps.slice(0, HOME_COUNT.ios).map(appCard).join('')}</div>
     </div>
 </section>
 
@@ -80,7 +83,21 @@ const body = `
     </div>
 </section>
 
-<section id="projects">
+<section id="games" style="padding-top:0">
+    <div class="wrap">
+        <div class="section-head reveal">
+            <div>
+                <span class="eyebrow">Games</span>
+                <h2>Come and play</h2>
+                <p class="lead">Our own games, from a street full of zombies to a windowsill full of plants.</p>
+            </div>
+            <a class="btn btn-ghost btn-sm" href="/games">All games ${small(ICONS.arrow)}</a>
+        </div>
+        <div class="apps featured games">${SITE_GAMES.map(appCard).join('')}</div>
+    </div>
+</section>
+
+<section id="projects" style="padding-top:0">
     <div class="wrap">
         <div class="section-head reveal">
             <div>

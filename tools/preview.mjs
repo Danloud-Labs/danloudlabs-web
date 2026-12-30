@@ -14,11 +14,13 @@ import { htmlFedLog } from '../worker/fedlog.js';
 import { htmlWarDecks } from '../worker/wardecks.js';
 import { htmlAuraSign } from '../worker/aurasign.js';
 import { htmlPlantSim } from '../worker/plantsim.js';
+import { htmlGames } from '../worker/games.js';
+import { htmlZombieZone } from '../worker/zombiezone.js';
 
 const out = join(dirname(fileURLToPath(import.meta.url)), '..', 'preview');
 await mkdir(out, { recursive: true });
-const pages = { 'index.html': htmlPrincipal, 'ios-apps.html': htmlIOS, 'projects.html': htmlProjects, 'privacy.html': htmlPrivacy, 'support.html': htmlSupport, 'hazmat.html': htmlHazMat, 'fedlog.html': htmlFedLog, 'wardecks.html': htmlWarDecks, 'aurasign.html': htmlAuraSign, 'myplantsimulator.html': htmlPlantSim };
-const links = [['href="/ios/myplantsimulator"', 'href="myplantsimulator.html"'], ['href="/ios/aurasign"', 'href="aurasign.html"'], ['href="/ios/hazmat-scanner"', 'href="hazmat.html"'], ['href="/support#', 'href="support.html#'], ['href="/support"', 'href="support.html"'], ['href="/privacy"', 'href="privacy.html"'], ['href="/ios-apps"', 'href="ios-apps.html"'], ['href="/projects"', 'href="projects.html"'], ['href="/#', 'href="index.html#'], ['href="/"', 'href="index.html"']];
+const pages = { 'index.html': htmlPrincipal, 'ios-apps.html': htmlIOS, 'projects.html': htmlProjects, 'privacy.html': htmlPrivacy, 'support.html': htmlSupport, 'hazmat.html': htmlHazMat, 'fedlog.html': htmlFedLog, 'wardecks.html': htmlWarDecks, 'aurasign.html': htmlAuraSign, 'myplantsimulator.html': htmlPlantSim, 'games.html': htmlGames, 'zombie-zone.html': htmlZombieZone };
+const links = [['href="/games"', 'href="games.html"'], ['href="/zombie-zone"', 'href="zombie-zone.html"'], ['href="/ios/myplantsimulator"', 'href="myplantsimulator.html"'], ['href="/ios/aurasign"', 'href="aurasign.html"'], ['href="/ios/hazmat-scanner"', 'href="hazmat.html"'], ['href="/support#', 'href="support.html#'], ['href="/support"', 'href="support.html"'], ['href="/privacy"', 'href="privacy.html"'], ['href="/ios-apps"', 'href="ios-apps.html"'], ['href="/projects"', 'href="projects.html"'], ['href="/#', 'href="index.html#'], ['href="/"', 'href="index.html"']];
 for (const [file, html] of Object.entries(pages)) {
     let h = html.split(SITE_ASSETS).join('../assets');
     for (const [a, b] of links) h = h.split(a).join(b);

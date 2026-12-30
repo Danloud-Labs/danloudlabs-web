@@ -10,6 +10,7 @@ import { handleMMX9 } from './mmx9.js';                  // Mega Man X9: princip
 import { handleDarkWithinMe } from './dwm.js';           // Dark Within Me: principal y story (4 libros)
 import { htmlIOS } from './ios.js';
 import { htmlProjects } from './projects.js';       // all creative projects (/projects)
+import { htmlGames } from './games.js';             // all games (/games)
 import { htmlAndroid } from './android.js';
 import { htmlSoftware } from './software.js';
 
@@ -20,6 +21,7 @@ import { htmlWarDecks } from './wardecks.js';
 import { htmlAuraSign } from './aurasign.js';           // AuraSign: signature studio
 import { htmlHazMat } from './hazmat.js';
 import { htmlPlantSim } from './plantsim.js';           // My Plant Simulator: cozy plant game
+import { htmlZombieZone } from './zombiezone.js';        // Zombie Zone: co-op rescue game (in development)
 
 // Soporte, Privacidad y Herramientas Pro
 import { htmlSupport } from './support.js';
@@ -87,6 +89,7 @@ if (macos) return macos;
 // Proyectos Creativos, Videojuegos y Trailers
 // Categorías Principales
 if (path === '/ios-apps' || path === '/ios') return new Response(htmlIOS, { headers });
+if (path === '/games') return new Response(htmlGames, { headers });
 if (path === '/projects' || path === '/creative-projects') return new Response(htmlProjects, { headers });
 if (path === '/android-apps' || path === '/android') return new Response(htmlAndroid, { headers });
 if (path === '/software-tools' || path === '/software') return Response.redirect(`${url.origin}/macos-apps`, 301); // Software & Tools are the macOS apps now
@@ -96,6 +99,7 @@ if (path === '/ios/fedlog' || path === '/fedlog') return new Response(htmlFedLog
 if (path === '/ios/wardecks' || path === '/wardecks') return new Response(htmlWarDecks, { headers });
 if (path === '/ios/aurasign' || path === '/aurasign') return new Response(htmlAuraSign, { headers });
 if (path === '/ios/myplantsimulator' || path === '/myplantsimulator') return new Response(htmlPlantSim, { headers });
+if (path === '/zombie-zone' || path === '/zombiezone') return new Response(htmlZombieZone, { headers });
 if (path === '/ios/hazmat-scanner' || path === '/hazmat' || path === '/hazmat-scanner') return new Response(htmlHazMat, { headers });
 
 // Soporte, Privacidad y Herramientas

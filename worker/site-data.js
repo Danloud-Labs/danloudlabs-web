@@ -83,6 +83,25 @@ export const SITE_APPS = [
     },
 ];
 
+// Games, in the order they show on /games and on the main page. The first one is the big card.
+// The iPhone games are the same entries as in SITE_APPS, so they are only written once.
+const iosGame = (slug) => SITE_APPS.find((a) => a.slug === slug);
+export const SITE_GAMES = [
+    {
+        slug: 'zombie-zone',
+        name: 'Zombie Zone',
+        href: '/zombie-zone',
+        icon: asset('games/zombie-zone/icon.webp'),
+        banner: asset('games/zombie-zone/cover.webp'),
+        color: '#a6f03c',
+        glow: 'rgba(166, 240, 60, 0.35)',
+        short: 'Four heroes, one street full of zombies and a lot of neighbors to rescue. A co-op game for one to four players.',
+        platforms: 'In development',
+    },
+    iosGame('wardecks'),
+    iosGame('myplantsimulator'),
+];
+
 export const SITE_PLATFORMS = [
     { name: 'iOS Apps', href: '/ios-apps', color: '#0a84ff', text: 'Native apps for iPhone, iPad and Apple TV, built in Swift.', icon: 'phone' },
     { name: 'Android Apps', href: '/android-apps', color: '#32de84', text: 'Our apps and tools for Android phones and tablets.', icon: 'android' },
